@@ -886,7 +886,7 @@ async function transferWithAccount(work){
 async function openCloud(){
  if(cloud)return cloud;
  const [{connectProgressCloud},{firebaseProgressConfig}]=await Promise.all([
-  import('./progress-cloud.mjs'),import('./firebase-config.mjs')
+  import('./progress-cloud.mjs'),import('./firebase-config.mjs?project=tool-1c6dc')
  ]);
  cloud=connectProgressCloud(firebaseProgressConfig);
  cloud.watch(user=>{
