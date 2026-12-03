@@ -275,3 +275,21 @@ header nav{margin-inline-start:auto}
 .review-compare button[aria-pressed="true"]{border-color:var(--green)}
 .review-guide{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .review-guide span,.review-board-controls p.review-guide{color:var(--mute)}
+
+#progress-dialog{box-sizing:border-box;width:min(28rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);margin:auto;padding:clamp(1rem,4vw,1.5rem);color:inherit;box-shadow:0 16px 50px #0005}
+.backup-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.backup-heading h2{margin:0;font-size:1.35rem}
+.backup-heading button{min-height:44px;font-size:.85rem}
+#progress-description{margin:.5rem 0 1rem;color:var(--mute)}
+.backup-actions{display:grid;gap:.6rem}
+.backup-actions button{display:grid;gap:.2rem;text-align:start;padding:.7rem .85rem;min-height:54px}
+.backup-actions small{font-size:.82rem;font-weight:400;opacity:.87}
+#progress-transfer-status{margin:1rem 0 0;padding:.6rem .75rem;border:1px solid var(--border);border-radius:.55rem}
+#progress-transfer-status:empty{display:none}
+.account-backup{padding:.85rem;margin:0 0 .85rem;border:1px solid var(--border);border-radius:.65rem}
+.account-backup h3{font-size:1rem;margin:0}
+.account-backup p{font-size:.86rem;overflow-wrap:anywhere;color:var(--mute);margin:.45rem 0}
+.account-backup p:empty{display:none}
+.account-backup .actions{margin:.55rem 0 0}
+.account-backup button{min-height:44px}
+.account-backup button[hidden]{display:none}

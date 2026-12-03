@@ -837,3 +837,75 @@ progressFile.addEventListener('change',async()=>{
   status.textContent=inEnglish()?'Could not import this backup.':'无法导入此备份。';
  }
 });
+
+// Cloud transfers are explicit so a shared browser cannot silently send one
+// learner's local progress to another learner's Google account.
+const accountStatus=$('account-progress-status');
+const accountButtons=['account-login','account-save','account-restore','account-logout'].map($);
+const [loginButton,saveButton,restoreButton,logoutButton]=accountButtons;
+let cloud, account;
+function accountMessage(zh,en){
+ accountStatus.textContent=zh;
+ if(inEnglish()){
+  // The ordinary language renderer handles static strings. Dynamic account
+  // notices are rendered from scratch when the dialog opens.
+  accountStatus.textContent=en;
+ }
+}
+$('progress-transfer').addEventListener('click',()=>{
+ if(account)accountStatus.textContent=account.email||account.displayName||'';
+ else if(!cloud)accountStatus.textContent='';
+});
+async function transferWithAccount(work){
+ accountButtons.forEach(button=>button.disabled=true);
+ try{await work()}
+ catch(error){
+  if(error.code==='permission-denied')accountMessage('云端同步权限尚未启用。','Cloud sync access is not enabled yet.');
+  else if(error.code==='auth/popup-closed-by-user')accountMessage('已取消登录。','Sign-in cancelled.');
+  else accountMessage('无法完成操作，请重试。','Could not complete the request. Try again.');
+ }finally{accountButtons.forEach(button=>button.disabled=false)}
+}
+async function openCloud(){
+ if(cloud)return cloud;
+ const [{connectProgressCloud},{firebaseProgressConfig}]=await Promise.all([
+  import('./progress-cloud.mjs'),import('./firebase-config.mjs')
+ ]);
+ cloud=connectProgressCloud(firebaseProgressConfig);
+ cloud.watch(user=>{
+  account=user;
+  loginButton.hidden=Boolean(user);
+  [saveButton,restoreButton,logoutButton].forEach(button=>button.hidden=!user);
+  accountStatus.textContent=user?.email||user?.displayName||'';
+ });
+ return cloud;
+}
+$('progress-transfer').addEventListener('click',()=>{
+ // Restore a prior session before showing account actions.
+ if(!cloud)void transferWithAccount(openCloud);
+});
+loginButton.addEventListener('click',()=>transferWithAccount(async()=>{
+ await (await openCloud()).login();
+}));
+logoutButton.addEventListener('click',()=>transferWithAccount(()=>cloud.logout()));
+function applyAccountProgress(progress){
+ applyProgress(mergeProgress(readProgress(),normalizeProgress(progress)));
+}
+saveButton.addEventListener('click',()=>transferWithAccount(async()=>{
+ const user=account;
+ const local=readProgress();
+ const saved=await cloud.save(remote=>mergeProgress(normalizeProgress(remote??{}),local));
+ if(account?.uid!==user.uid)return;
+ applyAccountProgress(saved);
+ accountMessage('已把本机进度合并到 Google 账号。','Local progress merged into your Google account.');
+}));
+restoreButton.addEventListener('click',()=>transferWithAccount(async()=>{
+ const user=account;
+ const saved=await cloud.restore();
+ if(account?.uid!==user.uid)return;
+ if(!saved){
+  accountMessage('这个账号还没有棋站进度。','This account has no chess progress yet.');
+  return;
+ }
+ applyAccountProgress(saved);
+ accountMessage('已合并账号进度。','Account progress merged.');
+}));

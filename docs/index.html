@@ -8,9 +8,26 @@
 <div id="book-scan-scroll"><img id="book-scan-image" alt=""></div>
 </dialog>
 <dialog id="promotion"><form method="dialog"><h2>选择升变棋子</h2><div class="actions"><button value="q">后</button><button value="r">车</button><button value="b">象</button><button value="n">马</button></div></form></dialog>
-<script type="module" src="app.mjs"></script><dialog id="progress-dialog" aria-labelledby="progress-title">
-<h2 id="progress-title">进度备份</h2><p>导出 JSON 文件，在另一台设备或另一个站点导入。导入会合并现有进度。</p>
-<p id="progress-transfer-status" aria-live="polite"></p>
-<div class="actions"><button type="button" id="progress-export">导出进度</button><button type="button" id="progress-import">导入进度</button><form method="dialog"><button>关闭</button></form></div>
-<input type="file" id="progress-file" accept=".json,application/json" hidden>
+<script type="module" src="app.mjs"></script><dialog id="progress-dialog" aria-labelledby="progress-title" aria-describedby="progress-description">
+  <div class="backup-heading">
+    <h2 id="progress-title">进度备份</h2>
+    <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+  </div>
+  <p id="progress-description">换设备时，导出备份文件，再在另一台设备导入。</p>
+  <section id="account-backup" class="account-backup" aria-labelledby="account-backup-title">
+    <h3 id="account-backup-title">Google 账号</h3>
+    <p id="account-progress-status" role="status"></p>
+    <div class="actions">
+      <button type="button" id="account-login">使用 Google 登录</button>
+      <button type="button" id="account-save" hidden>合并到账号</button>
+      <button type="button" id="account-restore" hidden>从账号恢复</button>
+      <button type="button" id="account-logout" hidden>退出登录</button>
+    </div>
+  </section>
+  <div class="backup-actions">
+    <button type="button" id="progress-export" class="primary"><strong>导出进度</strong><small>下载 JSON 备份文件</small></button>
+    <button type="button" id="progress-import"><strong>导入进度</strong><small>选择备份文件，合并本机进度</small></button>
+  </div>
+  <p id="progress-transfer-status" role="status"></p>
+  <input type="file" id="progress-file" accept=".json,application/json" hidden>
 </dialog></body></html>

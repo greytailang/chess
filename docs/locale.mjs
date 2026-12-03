@@ -12,6 +12,14 @@ const words = `
 回到任意一手，比较实际走法和引擎候选。|Revisit any move and compare it with the engine’s suggestions.
 《国际象棋300个重要局面》|300 Most Important Chess Positions
 进度备份|Progress backup
+Google 账号|Google account
+使用 Google 登录|Sign in with Google
+合并到账号|Merge into account
+从账号恢复|Restore from account
+退出登录|Sign out
+换设备时，导出备份文件，再在另一台设备导入。|Export a backup and import it on another device.
+下载 JSON 备份文件|Download a JSON backup
+选择备份文件，合并本机进度|Choose a backup to merge with local progress
 导出进度|Export progress
 导入进度|Import progress
 导出 JSON 文件，在另一台设备或另一个站点导入。导入会合并现有进度。|Export a JSON backup and import it on another device or site to merge your progress.
