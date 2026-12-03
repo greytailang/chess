@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>先手 · 国际象棋训练</title><link rel="icon" type="image/png" sizes="32x32" href="queen-32.png"><link rel="apple-touch-icon" href="queen-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><body>
-<header><div class="top"><div class="brand"><img src="queen-192.png" width="44" height="44" alt="">先手<small>CHESS STUDIO</small></div><nav aria-label="训练模式"><button data-tab="play">对弈</button><button data-tab="opening">开局学习</button><button data-tab="drill">局面训练</button><button data-tab="review">棋局复盘</button></nav><button id="language-switch" type="button" aria-label="Switch to English">EN</button><button id="progress-transfer" type="button">进度备份</button><button id="progress-sync" type="button" hidden></button></div></header>
+<header><div class="top"><div class="brand"><img src="queen-192.png" width="44" height="44" alt="">先手<small>CHESS STUDIO</small></div><nav aria-label="训练模式"><button data-tab="play">对弈</button><button data-tab="opening">开局学习</button><button data-tab="drill">局面训练</button><button data-tab="review">棋局复盘</button></nav><button id="language-switch" type="button" aria-label="Switch to English">EN</button><button id="progress-transfer" type="button" aria-haspopup="dialog">登录 / 同步</button><button id="progress-sync" type="button" hidden></button></div></header>
 <main><section class="intro"><div class="intro-copy"><p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1><p id="subtitle"></p></div><div id="assessment" role="group" aria-label="本模块数据"></div></section>
 <div id="opening-flow" hidden></div><div id="opening-plan" hidden></div><div id="book-flow" hidden></div><div id="focus-bar" hidden><span>沉浸对弈</span><span id="game-start-notice" role="status"></span><button id="exit-focus" type="button">退出沉浸模式</button></div><div class="workspace"><section class="playing"><div class="boardtop"><strong id="board-label"></strong><span id="turn" role="status"></span></div><div class="board-frame"><div id="board" aria-label="棋盘"></div><section id="board-ready" hidden aria-label="开局确认"></section></div><div class="boardfoot" id="boardfoot"></div><div id="board-controls"></div></section><aside id="panel"></aside></div></main>
 <dialog id="game-result" aria-labelledby="result-title"><h2 id="result-title"></h2><p id="result-text"></p><form method="dialog" class="actions"><button value="stay" autofocus>留在棋盘</button><button value="review">查看复盘</button><button value="rematch" class="primary">再来一局</button></form></dialog>
@@ -13,21 +13,23 @@
     <h2 id="progress-title">进度备份</h2>
     <form method="dialog"><button type="submit" autofocus>关闭</button></form>
   </div>
-  <p id="progress-description">换设备时，导出备份文件，再在另一台设备导入。</p>
   <section id="account-backup" class="account-backup" aria-labelledby="account-backup-title">
-    <h3 id="account-backup-title">Google 账号</h3>
+    <div class="account-identity"><span id="account-avatar" class="account-avatar" aria-hidden="true"></span><h3 id="account-backup-title">登录 / 同步</h3></div>
     <p id="account-progress-status" role="status"></p>
+    <p id="progress-description">不登录也能使用，进度保存在本机。</p>
     <div class="actions">
-      <button type="button" id="account-login">使用 Google 登录</button>
-      <button type="button" id="account-save" hidden>合并到账号</button>
-      <button type="button" id="account-restore" hidden>从账号恢复</button>
-      <button type="button" id="account-logout" hidden>退出登录</button>
+      <button type="button" id="account-login" class="primary">使用 Google 登录</button>
+      <button type="button" id="account-save" class="primary" hidden>合并到账号</button>
     </div>
   </section>
-  <div class="backup-actions">
-    <button type="button" id="progress-export" class="primary"><strong>导出进度</strong><small>下载 JSON 备份文件</small></button>
-    <button type="button" id="progress-import"><strong>导入进度</strong><small>选择备份文件，合并本机进度</small></button>
-  </div>
+  <details class="backup-details"><summary>备份与恢复</summary>
+    <div class="backup-actions">
+      <button type="button" id="account-restore" hidden><strong>从账号恢复</strong><small>与本机进度合并</small></button>
+      <button type="button" id="progress-export"><strong>导出进度</strong><small>下载 JSON 备份文件</small></button>
+      <button type="button" id="progress-import"><strong>导入进度</strong><small>选择备份文件，合并本机进度</small></button>
+    </div>
+  </details>
+  <div class="account-footer"><button type="button" id="account-logout" hidden>退出登录</button></div>
   <p id="progress-transfer-status" role="status"></p>
   <input type="file" id="progress-file" accept=".json,application/json" hidden>
 </dialog></body></html>

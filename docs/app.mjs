@@ -843,19 +843,37 @@ progressFile.addEventListener('change',async()=>{
 const accountStatus=$('account-progress-status');
 const accountButtons=['account-login','account-save','account-restore','account-logout'].map($);
 const [loginButton,saveButton,restoreButton,logoutButton]=accountButtons;
-let cloud, account;
-function accountMessage(zh,en){
- accountStatus.textContent=zh;
- if(inEnglish()){
-  // The ordinary language renderer handles static strings. Dynamic account
-  // notices are rendered from scratch when the dialog opens.
-  accountStatus.textContent=en;
- }
+let cloud, account, accountNotice;
+function paintAccount(){
+ if(accountNotice)accountStatus.textContent=inEnglish()?accountNotice.en:accountNotice.zh;
+ const trigger=$('progress-transfer'),avatar=$('account-avatar');
+ trigger.replaceChildren();avatar.replaceChildren();
+ trigger.classList.toggle('account-trigger',Boolean(account));
+ trigger.setAttribute('aria-label',account?(inEnglish()?'Account and sync':'账号与同步'):(inEnglish()?'Sign in / Sync':'登录 / 同步'));
+ const makeAvatar=()=>{
+  const fallback=document.createElement('span');
+  fallback.className='avatar-fallback';
+  fallback.textContent=(account?.displayName||account?.email||'?').trim().slice(0,1).toUpperCase();
+  if(account?.photoURL){
+   const image=document.createElement('img');image.src=account.photoURL;image.alt='';image.referrerPolicy='no-referrer';
+   image.addEventListener('error',()=>image.replaceWith(fallback),{once:true});
+   return image;
+  }
+  return fallback;
+ };
+ if(account){trigger.append(makeAvatar());avatar.append(makeAvatar())}
+ else trigger.textContent=inEnglish()?'Sign in / Sync':'登录 / 同步';
+ avatar.hidden=!account;
+ $('account-backup-title').textContent=account?.displayName||account?.email||(inEnglish()?'Sign in / Sync':'登录 / 同步');
+ $('progress-title').textContent=inEnglish()?'Account and sync':'账号与同步';
+ $('progress-description').textContent=account?(inEnglish()?'Merge progress manually when needed.':'需要时手动合并进度。'):(inEnglish()?'You can use the site without signing in. Progress stays on this device.':'不登录也能使用，进度保存在本机。');
 }
-$('progress-transfer').addEventListener('click',()=>{
- if(account)accountStatus.textContent=account.email||account.displayName||'';
- else if(!cloud)accountStatus.textContent='';
-});
+
+function accountMessage(zh,en){
+ accountNotice={zh,en};
+ accountStatus.textContent=inEnglish()?en:zh;
+}
+$('progress-transfer').addEventListener('click',paintAccount);
 async function transferWithAccount(work){
  accountButtons.forEach(button=>button.disabled=true);
  try{await work()}
@@ -875,7 +893,9 @@ async function openCloud(){
   account=user;
   loginButton.hidden=Boolean(user);
   [saveButton,restoreButton,logoutButton].forEach(button=>button.hidden=!user);
-  accountStatus.textContent=user?.email||user?.displayName||'';
+  accountNotice=null;
+  accountMessage(user?'手动同步 · 需要时合并进度':'未登录 · 本机进度可正常使用',user?'Manual sync · Merge when needed':'Signed out · Local progress remains available');
+  paintAccount();
  });
  return cloud;
 }
@@ -909,3 +929,8 @@ restoreButton.addEventListener('click',()=>transferWithAccount(async()=>{
  applyAccountProgress(saved);
  accountMessage('已合并账号进度。','Account progress merged.');
 }));
+
+// Restore the login indicator only; progress transfers remain explicit.
+void transferWithAccount(openCloud);
+languageSwitch.addEventListener('click',paintAccount);
+paintAccount();

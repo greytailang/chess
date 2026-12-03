@@ -11,6 +11,12 @@ const words = `
 先看每步在争什么，再从棋盘上练出自己的开局计划。|Understand each move, then practise the opening on the board.
 回到任意一手，比较实际走法和引擎候选。|Revisit any move and compare it with the engine’s suggestions.
 《国际象棋300个重要局面》|300 Most Important Chess Positions
+账号与同步|Account and sync
+登录 / 同步|Sign in / Sync
+备份与恢复|Backup and recovery
+与本机进度合并|Merge with this device
+不登录也能使用，进度保存在本机。|You can use the site without signing in. Progress stays on this device.
+需要时手动合并进度。|Merge progress manually when needed.
 进度备份|Progress backup
 Google 账号|Google account
 使用 Google 登录|Sign in with Google
