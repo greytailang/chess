@@ -853,7 +853,7 @@ function paintAccount(){
  const makeAvatar=()=>{
   const fallback=document.createElement('span');
   fallback.className='avatar-fallback';
-  fallback.textContent=(account?.displayName||account?.email||'?').trim().slice(0,1).toUpperCase();
+  fallback.textContent=(Array.from((account?.displayName||account?.email||'♛').trim())[0]||'♛').toUpperCase();
   if(account?.photoURL){
    const image=document.createElement('img');image.src=account.photoURL;image.alt='';image.referrerPolicy='no-referrer';
    image.addEventListener('error',()=>image.replaceWith(fallback),{once:true});
@@ -867,6 +867,7 @@ function paintAccount(){
  $('progress-description').hidden=Boolean(account);
  $('account-backup-title').textContent=account?.displayName||account?.email||(inEnglish()?'Sign in / Sync':'登录 / 同步');
  $('progress-title').textContent=inEnglish()?'Account and sync':'账号与同步';
+ progressDialog.querySelector('.backup-heading button').textContent=inEnglish()?'Close':'关闭';
  $('progress-description').textContent=account?(inEnglish()?'Merge progress manually when needed.':'需要时手动合并进度。'):(inEnglish()?'You can use the site without signing in. Progress stays on this device.':'不登录也能使用，进度保存在本机。');
 }
 
