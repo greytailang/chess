@@ -864,6 +864,7 @@ function paintAccount(){
  if(account){trigger.append(makeAvatar());avatar.append(makeAvatar())}
  else trigger.textContent=inEnglish()?'Sign in / Sync':'登录 / 同步';
  avatar.hidden=!account;
+ $('progress-description').hidden=Boolean(account);
  $('account-backup-title').textContent=account?.displayName||account?.email||(inEnglish()?'Sign in / Sync':'登录 / 同步');
  $('progress-title').textContent=inEnglish()?'Account and sync':'账号与同步';
  $('progress-description').textContent=account?(inEnglish()?'Merge progress manually when needed.':'需要时手动合并进度。'):(inEnglish()?'You can use the site without signing in. Progress stays on this device.':'不登录也能使用，进度保存在本机。');

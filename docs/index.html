@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>先手 · 国际象棋训练</title><link rel="icon" type="image/png" sizes="32x32" href="queen-32.png"><link rel="apple-touch-icon" href="queen-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><body>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>先手 · 国际象棋训练</title><link rel="icon" type="image/png" sizes="32x32" href="queen-32.png"><link rel="apple-touch-icon" href="queen-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css?v=account-tool-1"><body>
 <header><div class="top"><div class="brand"><img src="queen-192.png" width="44" height="44" alt="">先手<small>CHESS STUDIO</small></div><nav aria-label="训练模式"><button data-tab="play">对弈</button><button data-tab="opening">开局学习</button><button data-tab="drill">局面训练</button><button data-tab="review">棋局复盘</button></nav><button id="language-switch" type="button" aria-label="Switch to English">EN</button><button id="progress-transfer" type="button" aria-haspopup="dialog">登录 / 同步</button><button id="progress-sync" type="button" hidden></button></div></header>
 <main><section class="intro"><div class="intro-copy"><p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1><p id="subtitle"></p></div><div id="assessment" role="group" aria-label="本模块数据"></div></section>
 <div id="opening-flow" hidden></div><div id="opening-plan" hidden></div><div id="book-flow" hidden></div><div id="focus-bar" hidden><span>沉浸对弈</span><span id="game-start-notice" role="status"></span><button id="exit-focus" type="button">退出沉浸模式</button></div><div class="workspace"><section class="playing"><div class="boardtop"><strong id="board-label"></strong><span id="turn" role="status"></span></div><div class="board-frame"><div id="board" aria-label="棋盘"></div><section id="board-ready" hidden aria-label="开局确认"></section></div><div class="boardfoot" id="boardfoot"></div><div id="board-controls"></div></section><aside id="panel"></aside></div></main>
@@ -8,7 +8,7 @@
 <div id="book-scan-scroll"><img id="book-scan-image" alt=""></div>
 </dialog>
 <dialog id="promotion"><form method="dialog"><h2>选择升变棋子</h2><div class="actions"><button value="q">后</button><button value="r">车</button><button value="b">象</button><button value="n">马</button></div></form></dialog>
-<script type="module" src="app.mjs"></script><dialog id="progress-dialog" aria-labelledby="progress-title" aria-describedby="progress-description">
+<script type="module" src="app.mjs?v=account-tool-1"></script><dialog id="progress-dialog" aria-labelledby="progress-title" aria-describedby="progress-description">
   <div class="backup-heading">
     <h2 id="progress-title">进度备份</h2>
     <form method="dialog"><button type="submit" autofocus>关闭</button></form>

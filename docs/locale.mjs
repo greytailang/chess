@@ -11,6 +11,7 @@ const words = `
 先看每步在争什么，再从棋盘上练出自己的开局计划。|Understand each move, then practise the opening on the board.
 回到任意一手，比较实际走法和引擎候选。|Revisit any move and compare it with the engine’s suggestions.
 《国际象棋300个重要局面》|300 Most Important Chess Positions
+关闭|Close
 账号与同步|Account and sync
 登录 / 同步|Sign in / Sync
 备份与恢复|Backup and recovery
